@@ -19,6 +19,11 @@ import "../css/responsive.css";
 export const metadata = {
   title: "zero to tech",
   description: "个人主页 + 文字实验室",
+  // ?v=2 给 favicon 换新 URL，绕过浏览器里「此域名无图标」的旧记录。
+  // 以后改图标时把版本号 +1，不用等缓存过期。
+  icons: {
+    icon: [{ url: "/favicon.ico?v=2", type: "image/x-icon" }],
+  },
 };
 
 export default function RootLayout({ children }) {
