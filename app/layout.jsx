@@ -6,6 +6,7 @@
 // 注意：导航条 Nav 不在这儿，它在每一页的 hero 里（HomeView / TextLabView 各放一份），
 // 这样整页布局和 4.4 完全一致。
 
+import Script from "next/script";
 import "../css/reset.css";
 import "../css/variables.css";
 import "../css/layout.css";
@@ -24,6 +25,19 @@ export default function RootLayout({ children }) {
   return (
     <html lang="zh-CN">
       <body>
+        <Script id="gtm-init" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+
+            var gtmScript = document.createElement('script');
+            gtmScript.async = true;
+            gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T7KGNJZN';
+            document.head.appendChild(gtmScript);
+          `}
+        </Script>
         <div className="app-shell">
           <div className="page-shell">
             <main className="page-content">{children}</main>
